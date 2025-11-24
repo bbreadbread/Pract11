@@ -1,0 +1,97 @@
+﻿<Page x:Class="Pract11.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract11.Pages"
+      xmlns:converters="clr-namespace:Pract11.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="MainPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <converters:NumberConverter x:Key="numberConverter"/>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/UI/Main.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>        
+    </Page.Resources>
+    <Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="550"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="250"/>
+            </Grid.RowDefinitions>
+
+            <Button Content="Выйти" Click="backBut_Click" Style="{DynamicResource ButtonBack}"/>
+
+            <Border Grid.Row="1">
+                <StackPanel  Orientation="Vertical" Grid.Row="3">
+                    <Label Content="Информация о" HorizontalAlignment="Center" FontSize="15" FontWeight="Bold"  Style="{DynamicResource TitleLabel}"/>
+                    <Label Content="текущем пользователе" HorizontalAlignment="Center" FontSize="15" FontWeight="Bold"  Style="{DynamicResource TitleLabel}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Label Content="Имя: " Grid.Row="0" Grid.Column="0"/>
+                        <Label Content="Фамилия: " Grid.Row="1" Grid.Column="0"/>
+                        <Label Content="Отчество: " Grid.Row="2" Grid.Column="0"/>
+                        <Label Content="Специализация: " Grid.Row="3" Grid.Column="0"/>
+                        <Label Content="{Binding Doctor.Name,  UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1"/>
+                        <Label Content="{Binding Doctor.MiddleName,  UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="1"/>
+                        <Label Content="{Binding Doctor.LastName,  UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Grid.Column="1"/>
+                        <Label Content="{Binding Doctor.Specialisation,  UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <ListView ItemsSource="{Binding Patients}" SelectedItem="{Binding selectedPatient}" Grid.Row="1" Grid.Column="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Имя: "/>
+                                <Label Content="{Binding Name}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Фамилия: "/>
+                                <Label Content="{Binding LastName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Отчество: "/>
+                                <Label Content="{Binding MiddleName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Дата рождения: "/>
+                                <Label Content="{Binding Birthday}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Номер телефона: "/>
+                                <Label Content="{Binding Number, Converter={StaticResource numberConverter}}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Column="1" Margin="5">
+                <Button Content="Создать пациента"  Click="Create" Style="{StaticResource AddButton}"/>
+                <Button Content="Начать приём" Click="Appointment" Style="{StaticResource ButtonMainPage}"/>
+                <Button Content="Изменить информацию"  Click="Change" Style="{StaticResource ButtonMainPage}"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Page>
